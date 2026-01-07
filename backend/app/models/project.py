@@ -1,5 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, TIMESTAMP, func
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import Column, Integer, String, Text, TIMESTAMP, JSON, func
 from app.db.base import Base
 
 class Project(Base):
@@ -10,6 +9,6 @@ class Project(Base):
     root_task = Column(Text, nullable=False)
     created_at = Column(TIMESTAMP, default=func.now())
     updated_at = Column(TIMESTAMP, default=func.now(), onupdate=func.now())
-    tree_snapshot = Column(JSONB)
+    tree_snapshot = Column(JSON)
     total_nodes = Column(Integer, default=0)
     completed_nodes = Column(Integer, default=0)

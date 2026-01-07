@@ -1,5 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, TIMESTAMP, ForeignKey, func
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import Column, Integer, String, Text, TIMESTAMP, JSON, ForeignKey, func
 from app.db.base import Base
 
 class Node(Base):
@@ -19,12 +18,12 @@ class Node(Base):
     status = Column(String(20), default='pending')
     completion_percentage = Column(Integer, default=0)
     
-    ai_outputs = Column(JSONB, default=dict)
+    ai_outputs = Column(JSON, default=dict)
     summary = Column(Text)
     summary_tokens = Column(Integer)
     
-    depends_on = Column(JSONB, default=list)
-    blocks = Column(JSONB, default=list)
+    depends_on = Column(JSON, default=list)
+    blocks = Column(JSON, default=list)
     
     version = Column(Integer, default=1)
     created_at = Column(TIMESTAMP, default=func.now())
