@@ -1,9 +1,15 @@
-from fastapi import FastAPI
-from app.api.routes import health
+from dotenv import load_dotenv
+
+load_dotenv()
+
+from fastapi import FastAPI, APIRouter
+from app.api.routes import health, nodes, projects
 
 app = FastAPI()
 
-api_router = FastAPI()
+api_router = APIRouter(prefix="/api")
 api_router.include_router(health.router)
+api_router.include_router(nodes.router)
+api_router.include_router(projects.router)
 
-app.mount("/api", api_router)
+app.include_router(api_router)

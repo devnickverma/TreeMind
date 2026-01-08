@@ -1,5 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, TIMESTAMP, Float, ForeignKey, func
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import Column, Integer, String, Text, TIMESTAMP, JSON, Float, ForeignKey, func
 from app.db.base import Base
 
 class Message(Base):
@@ -14,4 +13,4 @@ class Message(Base):
     model = Column(String(50))
     temperature = Column(Float)
     created_at = Column(TIMESTAMP, default=func.now())
-    metadata = Column(JSONB, default=dict)
+    llm_metadata = Column("metadata", JSON, default=dict)
