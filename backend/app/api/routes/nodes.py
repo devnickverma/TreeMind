@@ -6,6 +6,7 @@ from app.db.session import get_db
 from app.services.llm_service import LLMService
 from app.services.context_service import ContextBuilder
 from app.services.tree_service import DecompositionService, NodeCreationService
+from app.services.node_completion_service import NodeCompletionService
 from app.models.node import Node
 from app.models.project import Project
 
@@ -63,6 +64,22 @@ def apply_decomposition(node_id: int, request: ApplyDecompositionRequest, db: Se
         ]
         
         return {"created_nodes": result}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post("/{node_id}/complete")
+def complete_node(
+    node_id: int, 
+    db: Session = Depends(get_db), 
+    llm_service: LLMService = Depends(get_llm_service)
+):
+    try:
+        context_builder = ContextBuilder(db)
+        service = NodeCompletionService(db, llm_service, context_builder)
+        result = service.complete_node(node_id)
+        return result
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
